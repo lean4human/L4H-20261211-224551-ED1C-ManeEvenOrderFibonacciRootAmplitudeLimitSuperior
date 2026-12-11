@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-224551-ED1C-ManeEvenOrderFibonacciRootAmplitudeLimitSuperior",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For an integer $k\\ge 2$, define the $k$-generalized Fibonacci polynomials by $F_{1,k}(x)=1$, $F_{n,k}(x)=0$ for $-(k-2)\\le n\\le 0$, and the recurrence\n$$\nF_{n,k}(x)=\\sum_{j=1}^{k}x^{k-j}F_{n-j,k}(x)\\qquad(n\\ge 2).\n$$\nFor each positive integer $n$, let $\\zeta_{n,k}$ be the maximum of $|z|^k$ over all nonzero complex roots $z$ of $F_{n,k}$. Set $\\zeta_{n,k}=0$ if the polynomial has no nonzero complex roots or vanishes identically.\n\nProve or disprove Mane’s conjecture that for every even integer $k\\ge 2$, the limit superior $\\limsup_{n\\to\\infty}\\zeta_{n,k}$ is the unique real number $t>1$ satisfying\n$$\n\\frac{t}{(t-1)^{k+1}}=\\frac{k^k}{(k+1)^{k+1}}.\n$$",
+          "title": "Mane’s conjecture on the limit superior of root amplitudes for even-order generalized Fibonacci polynomials",
+          "value": "The conjecture gives an exact upper limiting value for the largest modulus of a nonzero root raised to the order of the recurrence, at each even order."
+        },
+        "zh": {
+          "statement": "对整数 $k\\ge 2$，定义 $k$ 阶广义斐波那契多项式。取初值 $F_{1,k}(x)=1$，并在 $-(k-2)\\le n\\le 0$ 时取 $F_{n,k}(x)=0$。对正下标用递推式\n$$\nF_{n,k}(x)=\\sum_{j=1}^{k}x^{k-j}F_{n-j,k}(x)\\qquad(n\\ge 2).\n$$\n对每个正整数 $n$，令 $\\zeta_{n,k}$ 为 $F_{n,k}$ 的所有非零复根 $z$ 的 $|z|^k$ 的最大值。若多项式没有非零复根或恒为零，则令 $\\zeta_{n,k}=0$。\n\n证明或否证 Mane 的猜想。对每个偶整数 $k\\ge 2$，上极限 $\\limsup_{n\\to\\infty}\\zeta_{n,k}$ 等于满足下式的唯一实数 $t>1$。\n$$\n\\frac{t}{(t-1)^{k+1}}=\\frac{k^k}{(k+1)^{k+1}}.\n$$",
+          "title": "Mane 关于偶数阶广义斐波那契多项式根幅上极限的猜想",
+          "value": "该猜想精确给出每个偶数阶在正下标趋于无穷时的根幅上极限，其中根幅是非零根模长的最大值升至相应阶数所得的幂。"
+        }
+      },
+      "source": {
+        "authors": [
+          "S. R. Mane"
+        ],
+        "locator": "Section Six, Conjecture Six dot Five and Equation Six dot Five, printed page twenty. The recurrence and initial values are on printed page two. The root amplitude is defined on printed page nineteen.",
+        "path": "README.md",
+        "prior_credit": "S. R. Mane proposed the formula for even orders. In the discussion preceding the conjecture, Mane credits V. E. Hoggatt, Jr. and M. Bicknell with the supremum result for order two.",
+        "revision": "95dceeb007fbb758089ef069564dca8198733017",
+        "sha256": "2a9fd3a9a95b3ba09b00b4001ef98f014397a558c2a7cc8f63c3aaed649a3d7e"
+      },
+      "state": "preparing",
+      "target_digest": "5ba1b736b95c268e905a4a0c15f10c0d403cc1d190208a3b0c1bbb728b73572f"
+    }
+  }
 }
