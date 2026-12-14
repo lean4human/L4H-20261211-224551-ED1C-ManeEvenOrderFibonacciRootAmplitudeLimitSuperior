@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The order $k$ ranges over even integers at least two. The limit superior is taken along all positive integer indices $n$.",
+      "id": "order-and-positive-index",
+      "lean_fragment": "  ∀ k : ℕ, 2 ≤ k → Even k →\n    ∃ t : ℝ,\n      IsGLB {b : ℝ | ∃ N : ℕ, ∀ m : ℕ, N ≤ m → amplitude k m ≤ b} t ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$F_{1,k}(x)=1$, $F_{n,k}(x)=0$ for $-(k-2)\\le n\\le 0$",
+      "id": "initial-values",
+      "lean_fragment": "        (fun i => if i = 0 then 1 else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "F_{n,k}(x)=\\sum_{j=1}^{k}x^{k-j}F_{n-j,k}(x)\\qquad(n\\ge 2).",
+      "id": "recurrence",
+      "lean_fragment": "        (fun step previous =>\n          Function.update previous (step + 1)\n            (Finset.sum (Finset.range (min k (step + 1))) (fun j =>\n              (Polynomial.X : Polynomial ℂ) ^ (k - 1 - j) * previous (step - j)))\n        m\n    history m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $n$, let $\\zeta_{n,k}$ be the maximum of $|z|^k$ over all nonzero complex roots $z$ of $F_{n,k}$.",
+      "id": "root-amplitude",
+      "lean_fragment": "  let amplitude : ℕ → ℕ → ℝ := fun k m =>\n    sSup (insert 0 {r : ℝ | ∃ z : ℂ,\n      z ≠ 0 ∧ (fibonacci k m).eval z = 0 ∧ r = ‖z‖ ^ k})",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $\\zeta_{n,k}=0$ if the polynomial has no nonzero complex roots or vanishes identically.",
+      "id": "zero-amplitude-convention",
+      "lean_fragment": "    sSup (insert 0 {r : ℝ | ∃ z : ℂ,\n      z ≠ 0 ∧ (fibonacci k m).eval z = 0 ∧ r = ‖z‖ ^ k})",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the limit superior $\\limsup_{n\\to\\infty}\\zeta_{n,k}$ is the unique real number $t>1$",
+      "id": "limit-superior",
+      "lean_fragment": "    ∃ t : ℝ,\n      IsGLB {b : ℝ | ∃ N : ℕ, ∀ m : ℕ, N ≤ m → amplitude k m ≤ b} t ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "satisfying\n$$\n\\frac{t}{(t-1)^{k+1}}=\\frac{k^k}{(k+1)^{k+1}}.\n$$",
+      "id": "equation-and-domain",
+      "lean_fragment": "  let satisfiesEquation : ℕ → ℝ → Prop := fun k t =>\n    1 < t ∧ t / (t - 1) ^ (k + 1) = (k : ℝ) ^ k / ((k : ℝ) + 1) ^ (k + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the unique real number $t>1$ satisfying",
+      "id": "unique-value-and-claim",
+      "lean_fragment": "    ∃ t : ℝ,\n      IsGLB {b : ℝ | ∃ N : ℕ, ∀ m : ℕ, N ≤ m → amplitude k m ≤ b} t ∧\n      satisfiesEquation k t ∧\n      (∀ u : ℝ, satisfiesEquation k u → u = t)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6a12f7875a8c1694805eeffbec82e3138f5820cb",
+  "reading": {
+    "en": {
+      "contribution": "Determine whether the limit superior along all positive indices equals the unique real solution greater than one of Mane’s equation for each even order. The order-two formula answers that case, while Table 5 gives numerical estimates for the other even orders it lists.",
+      "credit": "S. R. Mane proposed Conjecture 6.5 and Equation (6.5) on printed page 20 of arXiv:2507.11596v4. Mane credits V. E. Hoggatt, Jr. and M. Bicknell, reference [8], for the order-two result. Their root formula as cited in Remark 6.1 yields the limit 4. Mane also attributes the recurrence to their separate work in reference [9].",
+      "motivation": "Mane observed numerically that, for fixed order, the largest kth power of the modulus of a nonzero root stays small at positive indices. Conjecture 6.5 asks for its precise limit superior at every even order.",
+      "statement": "For an integer $k\\ge 2$, define the $k$-generalized Fibonacci polynomials by $F_{1,k}(x)=1$, $F_{n,k}(x)=0$ for $-(k-2)\\le n\\le 0$, and the recurrence\n$$\nF_{n,k}(x)=\\sum_{j=1}^{k}x^{k-j}F_{n-j,k}(x)\\qquad(n\\ge 2).\n$$\nFor each positive integer $n$, let $\\zeta_{n,k}$ be the maximum of $|z|^k$ over all nonzero complex roots $z$ of $F_{n,k}$. Set $\\zeta_{n,k}=0$ if the polynomial has no nonzero complex roots or vanishes identically.\n\nProve or disprove Mane’s conjecture that for every even integer $k\\ge 2$, the limit superior $\\limsup_{n\\to\\infty}\\zeta_{n,k}$ is the unique real number $t>1$ satisfying\n$$\n\\frac{t}{(t-1)^{k+1}}=\\frac{k^k}{(k+1)^{k+1}}.\n$$",
+      "title": "Mane’s conjecture on the limit superior of root amplitudes for even-order generalized Fibonacci polynomials"
+    },
+    "zh": {
+      "contribution": "判定每个偶数阶在全部正下标上的根幅上极限，是否等于 Mane 方程在大于一的实数中的唯一解。阶数二有精确解，表 5 中其余偶数阶的值为数值估计。",
+      "credit": "S. R. Mane 在 arXiv:2507.11596v4 印刷第 20 页提出猜想 6.5 及方程 (6.5)。Mane 将阶数二的上确界结果归于参考文献 [8] 的 V. E. Hoggatt, Jr. 和 M. Bicknell。第 18 页注记 6.1 所引根公式推出上极限为四。第 2 页将递推式归于二人的另一篇文献 [9]。",
+      "motivation": "Mane 的数值观察显示，固定阶数后，正下标多项式的最大非零复根模长的阶数次幂随下标增大保持在较小范围内。猜想 6.5 询问每个偶数阶的精确上极限。",
+      "statement": "对整数 $k\\ge 2$，定义 $k$ 阶广义斐波那契多项式。取初值 $F_{1,k}(x)=1$，并在 $-(k-2)\\le n\\le 0$ 时取 $F_{n,k}(x)=0$。对正下标用递推式\n$$\nF_{n,k}(x)=\\sum_{j=1}^{k}x^{k-j}F_{n-j,k}(x)\\qquad(n\\ge 2).\n$$\n对每个正整数 $n$，令 $\\zeta_{n,k}$ 为 $F_{n,k}$ 的所有非零复根 $z$ 的 $|z|^k$ 的最大值。若多项式没有非零复根或恒为零，则令 $\\zeta_{n,k}=0$。\n\n证明或否证 Mane 的猜想。对每个偶整数 $k\\ge 2$，上极限 $\\limsup_{n\\to\\infty}\\zeta_{n,k}$ 等于满足下式的唯一实数 $t>1$。\n$$\n\\frac{t}{(t-1)^{k+1}}=\\frac{k^k}{(k+1)^{k+1}}.\n$$",
+      "title": "Mane 关于偶数阶广义斐波那契多项式根幅上极限的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-224551-ED1C-ManeEvenOrderFibonacciRootAmplitudeLimitSuperior",
+  "review_scope": {
+    "boundary_cases": "k=2、自 n=1 开始的零幅值和 t>1 的端点均逐条核查。恒零约定在正下标域不可触发，原文第 2 页的首项次数论证给出非零性。",
+    "correspondence": {
+      "conclusion": "实数 t 同时是最终上界集合的最大下界和方程 (6.5) 中大于一的解，每个满足同一谓词的实数 u 必等于 t。",
+      "correspondence": "中英文冻结题面与管理记录一致。正下标双射、截断的递推求和、去原点后有限根集的最大幅值及最终上界的最大下界共同给出与原文的数学等价。",
+      "definitions": "纸面的正下标 n 用 m=n−1 编码，以截断和式实现初始零项；通过复多项式求值和非零条件选取原根，用模长的 k 次幂构造有限的实数幅值集合。",
+      "hypotheses": "阶数遍及全部偶整数 k ≥ 2，每阶的序列遍及全部正整数 n。Lean 的自然数 k 在这些限制下与纸面整数一一对应。",
+      "reviewer": "site-review-EPiaNeuvuT9yNYBbod0PXPi_qYvL5K-hqzYi-Le9lk0",
+      "scope": "完整覆盖 Mane 猜想 6.5 的偶数阶范围。第 18 页注记 6.1 与第 20 页的阶数二结论作为已知归功。猜想 6.4 和 6.6 的负下标陈述有各自的题号与范围。",
+      "source_statement": "S. R. Mane《Identically vanishing k-generalized Fibonacci polynomials》arXiv:2507.11596v4 印刷第 20 页猜想 6.5 及方程 (6.5)。第 2 页给出递推与初值，第 16 页方程 (5.1) 解释去掉原点因子，第 19 页定义根幅。"
+    },
+    "dependencies": "固定 PDF 印刷页 2、16、18、19、20、22、28，分别支撑递推、分解、阶数二根公式、根幅、猜想、归功与数值证据。KaTeX 0.19.1 固定记录依双语字段逐式对回当前文本，各 18 处一致且无记录警告。",
+    "domains": "k 和编码后的 m 为自然数，纸面下标 n 从 1 开始。根 z 属于复数域，根幅、尾部上界以及方程的候选值均为实数。",
+    "nonvacuity": "每阶的递推有非零首项与无限个正下标。方程在 t>1 上存在唯一根。空的最终上界集在实数上无最大下界，故 IsGLB 保留有限极限值的实际要求。",
+    "preparer": "site-publication-6a12f7875a8c1694805eeffbec82e3138f5820cb",
+    "reviewer": "site-review-EPiaNeuvuT9yNYBbod0PXPi_qYvL5K-hqzYi-Le9lk0",
+    "source_sha256": "733d469bb0e3268b2868a56e02aba331bf5addb79fcc2dce6189beac45d1f979",
+    "target_digest": "5ba1b736b95c268e905a4a0c15f10c0d403cc1d190208a3b0c1bbb728b73572f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "S. R. Mane"
+    ],
+    "locator": "Section Six, Conjecture Six dot Five and Equation Six dot Five, printed page twenty. The recurrence and initial values are on printed page two. The root amplitude is defined on printed page nineteen.",
+    "path": "README.md",
+    "prior_credit": "S. R. Mane proposed the formula for even orders. In the discussion preceding the conjecture, Mane credits V. E. Hoggatt, Jr. and M. Bicknell with the supremum result for order two.",
+    "revision": "6a12f7875a8c1694805eeffbec82e3138f5820cb",
+    "sha256": "733d469bb0e3268b2868a56e02aba331bf5addb79fcc2dce6189beac45d1f979"
+  },
+  "source_digest": "733d469bb0e3268b2868a56e02aba331bf5addb79fcc2dce6189beac45d1f979",
+  "sources": {
+    "README.md": {
+      "sha256": "733d469bb0e3268b2868a56e02aba331bf5addb79fcc2dce6189beac45d1f979"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let fibonacci : ℕ → ℕ → Polynomial ℂ := fun k m =>\n    let history :=\n      Nat.rec (motive := fun _ => ℕ → Polynomial ℂ)\n        (fun i => if i = 0 then 1 else 0)\n        (fun step previous =>\n          Function.update previous (step + 1)\n            (Finset.sum (Finset.range (min k (step + 1))) (fun j =>\n              (Polynomial.X : Polynomial ℂ) ^ (k - 1 - j) * previous (step - j)))\n        m\n    history m\n  let amplitude : ℕ → ℕ → ℝ := fun k m =>\n    sSup (insert 0 {r : ℝ | ∃ z : ℂ,\n      z ≠ 0 ∧ (fibonacci k m).eval z = 0 ∧ r = ‖z‖ ^ k})\n  let satisfiesEquation : ℕ → ℝ → Prop := fun k t =>\n    1 < t ∧ t / (t - 1) ^ (k + 1) = (k : ℝ) ^ k / ((k : ℝ) + 1) ^ (k + 1)\n  ∀ k : ℕ, 2 ≤ k → Even k →\n    ∃ t : ℝ,\n      IsGLB {b : ℝ | ∃ N : ℕ, ∀ m : ℕ, N ≤ m → amplitude k m ≤ b} t ∧\n      satisfiesEquation k t ∧\n      (∀ u : ℝ, satisfiesEquation k u → u = t)\n",
+    "state": "preparing",
+    "target_digest": "5ba1b736b95c268e905a4a0c15f10c0d403cc1d190208a3b0c1bbb728b73572f"
+  },
+  "target_id": "proposition"
+}

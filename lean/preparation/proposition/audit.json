@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "k = 2 和 n = 1 均在域中，m = 0 对应 n = 1。奇数阶及非正下标不属于此猜想的结论。",
+      "clause": "order-and-positive-index",
+      "conclusion": "每个 符合条件的 k 的全序列共用一个 t。双语题面和 Lean 均以全部正下标的上极限为结论。",
+      "definitions": "用 m = n − 1 双射全体正整数 n 与全体自然数 m。Lean 中的尾部 N ≤ m 对应原文 n ≥ N + 1。",
+      "dependencies": "保序双射 m ↦ m + 1 同时给出两个方向的尾部对应，平移下标保留最终上界与上极限。",
+      "hypotheses": "只有阶数下界和偶性限制 k。尾部存在量词约束最终上界，未对正下标施加额外同余条件。",
+      "nonvacuity": "满足条件的阶数包含 2、4 以及任意大的偶数。每个阈值 N 之后都有无限多个 m。",
+      "quantifiers": "对每个自然数 k 加上 2 ≤ k 和 Even k，恰好覆盖原文偶整数 k ≥ 2。每个 k 对应独立的实数 t。",
+      "scope_and_credit": "印刷第 20 页猜想 6.5 明列 even k ≥ 2 and n > 0。第 19 页的整数下标定义也供其他命题使用。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k = 2 时零初值区间只有 n = 0。对任意 k ≥ 2，n = 2 时只留下首项，得到 F₂,ₖ = x^(k−1)。",
+      "clause": "initial-values",
+      "conclusion": "编码以 m = 0 提供 F₁,ₖ = 1。每个被省略的非正下标项乘的是零多项式，删去它们保持和不变。",
+      "definitions": "历史数组最初在 i = 0 取多项式 1。递推通过截断和式实现纸面零初值，历史其余槽位在写入前只是占位。",
+      "dependencies": "第 2 页方程 (1.2) 后的初值段与和式的 min k (step + 1) 配合，唯一确定所需正下标多项式。",
+      "hypotheses": "从 n ≥ 2 开始向上递推时，最小可能的源下标是 n − k ≥ 2 − k，正好落在所给零初值区间内。",
+      "nonvacuity": "初值 1 保证递推有非零起点，首步产生 x^(k−1)。截断后 n ≥ 2 时至少保留首项。",
+      "quantifiers": "初值对每个 k ≥ 2 固定 n = 1 的单位多项式和从 −(k−2) 到 0 的全部初始零值。",
+      "scope_and_credit": "以 Mane 第 2 页的多项式初值为准。该页将递推归于 Hoggatt 和 Bicknell [9]，同页数列的初值另有下标约定。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n = 2 只有滞后一项。n = k + 1 是首次保留全部 k 项的下标，最远的一项访问初值 F₁,ₖ。",
+      "clause": "recurrence",
+      "conclusion": "更新计算各项 x^(k−1−j)F_{n−j−1,k} 之和。加回省去的零项，即得到第 2 页方程 (1.2) 的完整正向和式。",
+      "definitions": "历史值 previous (step − j) 正是 F_{n−j−1,k}，与纸面采用滞后 j + 1 的项对应。X 是复系数多项式的不定元。",
+      "dependencies": "第 2 页初值和方程 (1.2) 给出归纳起点。Function.update 只写当前槽位并保留较早多项式，支持逐项归纳。",
+      "hypotheses": "范围给出 j ≤ step 且 j ≤ k − 1，因此自然数减法保留普通整数差，滞后项始终访问已经写入的槽位。",
+      "nonvacuity": "首项反复乘 x^(k−1)，产生次数 (k−1)(n−1) 的首一项。其余项次数较低，故各正下标多项式确实非零。",
+      "quantifiers": "更新目标 m = step + 1 对应原文 n = step + 2。Lean 的 j 从 0 到 min(k, n−1) − 1，对应纸面滞后 j + 1。",
+      "scope_and_credit": "原作者使用 [9] 的 k 阶多项式约定。只需向上迭代就能计算猜想的数据，负下标分解不参与计算。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "重复根只贡献同一幅值，根的重数不影响极值。常数多项式和只有原点根的单项式在并零后幅值为零。",
+      "clause": "root-amplitude",
+      "conclusion": "非空有限的幅值集合有最大元，且每个值严格为正，因此并入零再取 sSup 仍给出原文的最大值。",
+      "definitions": "eval z = 0 表示多项式求值为零，z ≠ 0 去掉原点。复范数 ‖z‖ 为模长，随后升到自然数阶 k。",
+      "dependencies": "依赖第 19 页的模长定义、第 16 页分解和第 2 页非零性。复范数的 k 次幂也等于 z^k 的模长。",
+      "hypotheses": "第 2 页的正下标非零性使多项式根集有限。第 16 页方程 (5.1) 给出 F(x) = x^r P(x^k)，当 z ≠ 0 时两个根判据等价。",
+      "nonvacuity": "第 16 页方程 (5.2) 给出 F₃,ₖ = x^(k−2)(x^k+1)，其非零根模长均为一，因此根幅确实可为正。",
+      "quantifiers": "给定阶数 k 和每个对应 n = m + 1 的 m，对复数根 z 取存在量词。集合精确收录这些根产生的实数幅值。",
+      "scope_and_credit": "第 19 页所定义的是非零复根的幅值。第 18 页命题 6.2 排除某些非零实根的结果不会缩小此复根集合。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "F₁,ₖ 是单位多项式，F₂,ₖ 只有原点根，两项均为零。若扩展到恒零多项式，Lean 需另行编码纸面的约定。",
+      "clause": "zero-amplitude-convention",
+      "conclusion": "无非零根时，Lean 与题面均给出零。任何可达的正下标都满足这一约定或取有限根集最大值。",
+      "definitions": "空的非零根幅值集合并入零后成为单点集 {0}。Lean 的实数 sSup 于是返回零。",
+      "dependencies": "幅值的定义域由 m = n−1 与正向递推固定。首一次数归纳排除了对恒零多项式取得无界幅值集合的情形。",
+      "hypotheses": "第 2 页证明所有 n ≥ 1 的多项式非零。题面提到的恒零情形在当前序列域中不可发生。",
+      "nonvacuity": "零值约定实际用于前两项，并非空设。F₃,ₖ 的单位模根给出正幅值，后续上极限仍取完整序列。",
+      "quantifiers": "对目标范围内每个正下标都应用同一零值约定，包括 n = 1 与 n = 2。阶数的全称结论不会跳过这些项。",
+      "scope_and_credit": "Mane 第 19 页将恒等零约定扩及整数下标。猜想 6.5 只用正下标，审核仅确认该范围内的等价。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "该集合可以包含或不包含 t，因为序列允许从上方无限多次接近 t。若没有最终上界，实数中的空集没有最大下界。",
+      "clause": "limit-superior",
+      "conclusion": "若有限上极限为 t，则所有 b > t 都是最终上界，所有 b < t 都不是。反过来，这两条性质由该集合的最大下界 t 推出。",
+      "definitions": "最终上界集由存在 N 定义。IsGLB 同时要求 t 是该集合的下界，且任一下界均不大于 t。",
+      "dependencies": "移位 n = m + 1 保持尾部。已验证的幅值非负性与 IsGLB 的最大性共同保留有限上极限的数学含义。",
+      "hypotheses": "幅值均非负，故最终上界集有下界零。目标要求存在有限的实数最大下界，并未预设猜想给出的上界。",
+      "nonvacuity": "每个自然数阈值后都有无限尾部。若 IsGLB 成立，则对任意 ε > 0 有最终上界 t+ε，并有任意迟的幅值大于 t−ε。",
+      "quantifiers": "先固定偶数阶 k，再对每个候选上界 b 允许自己的阈值 N。其后要求所有足够大的 m 都满足幅值 ≤ b。",
+      "scope_and_credit": "第 20 页虽用 supremum 一词，同时明确写出 lim sup。用最终上界集合保留原文显示的渐近算子。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "t = 1 明确排除，t < 1 也不会进入实根比较。k = 2 时 t = 4 使两侧同为 4/27。",
+      "clause": "equation-and-domain",
+      "conclusion": "两语显示公式与 Lean 实数等式均逐项对应方程 (6.5)，并由同一个 t 同时满足方程与上极限条件。",
+      "definitions": "两边的底数和除法属于实数域，左分母与右分母的指数均为 k+1，右分子的指数为 k。",
+      "dependencies": "自然数 k 强制转换为实数只用于右侧底数。幂指数仍为自然数，配合 t > 1 直接复现原式。",
+      "hypotheses": "k ≥ 2 和 1 < t 给出两个分母严格为正，排除 Lean 全域除法在分母为零时的额外求值约定。",
+      "nonvacuity": "左侧在 t > 1 上连续，导数为 −(kt+1)/(t−1)^(k+2)，且从正无穷严格下降至零，故与正的右侧确有唯一交点。",
+      "quantifiers": "对每个 符合条件的 偶数阶 k 定义同一个实数谓词。该谓词同时用于候选 t 和所有待比较的实数 u。",
+      "scope_and_credit": "公式出自 Mane 第 20 页方程 (6.5)。方程的存在唯一性由实分析给出，猜想进一步识别根幅序列的上极限。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "阶数二包括在全称命题内。由第 18 页的根公式可得 n ≥ 3 时 ζ_{n,2} = 4 cos²(π/n)，其上极限为四。",
+      "clause": "unique-value-and-claim",
+      "conclusion": "Lean 命题的证明可肯定完整猜想，证明其否定可否证它。严格单调性定出方程唯一值，需由序列上极限与之比较。",
+      "definitions": "谓词内含参数大于一这一门槛与方程。IsGLB、存在见证和实根唯一性共用同一个 t，保持两项数值相等。",
+      "dependencies": "依赖初值、递推、非零复根幅值、全部正下标尾部和方程 (6.5)。单独验证表中数值不能建立全称断言。",
+      "hypotheses": "给定阶数满足下界与偶性后，无须假设根幅收敛或达到极值，也无须限制 k 或 n 到表格所列范围。",
+      "nonvacuity": "实数方程的唯一根对所有 k ≥ 2 都存在。即便已知该根存在，IsGLB 仍要求实际序列有指定的渐近值。",
+      "quantifiers": "量词顺序是每个偶数阶存在一个实数 t，并对全部实数 u 逐一检查同一方程谓词。唯一性覆盖方程的全部合格实根。",
+      "scope_and_credit": "原题及公式归 S. R. Mane。阶数二归 Hoggatt 和 Bicknell [8]。表 5 的其他偶数阶是数值估计，猜想 6.4 与 6.6 处理负下标。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f74f5507386975cbcf17b4a8f8d0e4f7384d06c89d9f10c70bb34eb306919f87",
+  "repository": "lean4human/L4H-20261211-224551-ED1C-ManeEvenOrderFibonacciRootAmplitudeLimitSuperior",
+  "reviewer_operation": "site-review-EPiaNeuvuT9yNYBbod0PXPi_qYvL5K-hqzYi-Le9lk0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "固定 PDF 为 arXiv:2507.11596v4，SHA-256 与 source.json 相符，布局文本可从该 PDF 逐字重现。印刷第 20 页原句以“Numerical evidence indicates that for even k ≥ 2 and n > 0”开头，并明确写下“lim sup”与“the unique real root … > 1 of the equation”，随后给出完整方程 (6.5)。第 2 页方程 (1.2) 与其后初值、第 16 页方程 (5.1)、第 19 页根幅及取零约定完整定义了所问对象。英文和中文冻结题面保留全部条件，且以证明或否证同一命题为问题形式。按 m=n−1 的保序双射，Lean 截去零初值项，等价地刻画最大根幅、全序列的有限上极限、实数解的方程与唯一性。第 18 页注记 6.1 所引 Hoggatt 与 Bicknell [8] 的根公式推出阶数二的上极限为四，印刷第 20 页明确归功，第 22 页确认书目，第 28 页表 5 明列其余所列偶数阶为数值估计。原文写明“It is not known why eq. (6.5) works.”，相邻的猜想 6.4 和 6.6 针对负下标。当前管理记录的 open-question、conjecture、original-conjecture 与该版证据相符。原件为 PDF，所引原句在印刷第 20 页可见。 校正回执的 changes.zh.title 与当前 README「中文题名」和 admin-current.json 的 content.translations.zh.title 相同。冻结稿中英文题面分别与同版管理内容吻合。当前与校正前的 Target.lean 及同版管理记录中的 Lean 字节一致。",
+  "source_digest": "733d469bb0e3268b2868a56e02aba331bf5addb79fcc2dce6189beac45d1f979",
+  "target_id": "proposition"
+}
