@@ -24,6 +24,30 @@
           "value": "该猜想精确给出每个偶数阶在正下标趋于无穷时的根幅上极限，其中根幅是非零根模长的最大值升至相应阶数所得的幂。"
         }
       },
+      "review": {
+        "boundary_cases": "k=2、自 n=1 开始的零幅值和 t>1 的端点均逐条核查。恒零约定在正下标域不可触发，原文第 2 页的首项次数论证给出非零性。",
+        "correspondence": {
+          "conclusion": "实数 t 同时是最终上界集合的最大下界和方程 (6.5) 中大于一的解，每个满足同一谓词的实数 u 必等于 t。",
+          "correspondence": "中英文冻结题面与管理记录一致。正下标双射、截断的递推求和、去原点后有限根集的最大幅值及最终上界的最大下界共同给出与原文的数学等价。",
+          "definitions": "纸面的正下标 n 用 m=n−1 编码，以截断和式实现初始零项；通过复多项式求值和非零条件选取原根，用模长的 k 次幂构造有限的实数幅值集合。",
+          "hypotheses": "阶数遍及全部偶整数 k ≥ 2，每阶的序列遍及全部正整数 n。Lean 的自然数 k 在这些限制下与纸面整数一一对应。",
+          "reviewer": "site-review-EPiaNeuvuT9yNYBbod0PXPi_qYvL5K-hqzYi-Le9lk0",
+          "scope": "完整覆盖 Mane 猜想 6.5 的偶数阶范围。第 18 页注记 6.1 与第 20 页的阶数二结论作为已知归功。猜想 6.4 和 6.6 的负下标陈述有各自的题号与范围。",
+          "source_statement": "S. R. Mane《Identically vanishing k-generalized Fibonacci polynomials》arXiv:2507.11596v4 印刷第 20 页猜想 6.5 及方程 (6.5)。第 2 页给出递推与初值，第 16 页方程 (5.1) 解释去掉原点因子，第 19 页定义根幅。"
+        },
+        "dependencies": "固定 PDF 印刷页 2、16、18、19、20、22、28，分别支撑递推、分解、阶数二根公式、根幅、猜想、归功与数值证据。KaTeX 0.19.1 固定记录依双语字段逐式对回当前文本，各 18 处一致且无记录警告。",
+        "domains": "k 和编码后的 m 为自然数，纸面下标 n 从 1 开始。根 z 属于复数域，根幅、尾部上界以及方程的候选值均为实数。",
+        "evidence": {
+          "audit_sha256": "8786d232ba39ceaaaa37a36036dac59540e59ebf645116a1cf8b33b45c7ffcd9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f74f5507386975cbcf17b4a8f8d0e4f7384d06c89d9f10c70bb34eb306919f87"
+        },
+        "nonvacuity": "每阶的递推有非零首项与无限个正下标。方程在 t>1 上存在唯一根。空的最终上界集在实数上无最大下界，故 IsGLB 保留有限极限值的实际要求。",
+        "preparer": "site-publication-6a12f7875a8c1694805eeffbec82e3138f5820cb",
+        "reviewer": "site-review-EPiaNeuvuT9yNYBbod0PXPi_qYvL5K-hqzYi-Le9lk0",
+        "source_sha256": "733d469bb0e3268b2868a56e02aba331bf5addb79fcc2dce6189beac45d1f979",
+        "target_digest": "5ba1b736b95c268e905a4a0c15f10c0d403cc1d190208a3b0c1bbb728b73572f"
+      },
       "source": {
         "authors": [
           "S. R. Mane"
@@ -34,7 +58,7 @@
         "revision": "6a12f7875a8c1694805eeffbec82e3138f5820cb",
         "sha256": "733d469bb0e3268b2868a56e02aba331bf5addb79fcc2dce6189beac45d1f979"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5ba1b736b95c268e905a4a0c15f10c0d403cc1d190208a3b0c1bbb728b73572f"
     }
   }
