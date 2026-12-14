@@ -31,8 +31,8 @@
         "locator": "Section Six, Conjecture Six dot Five and Equation Six dot Five, printed page twenty. The recurrence and initial values are on printed page two. The root amplitude is defined on printed page nineteen.",
         "path": "README.md",
         "prior_credit": "S. R. Mane proposed the formula for even orders. In the discussion preceding the conjecture, Mane credits V. E. Hoggatt, Jr. and M. Bicknell with the supremum result for order two.",
-        "revision": "95dceeb007fbb758089ef069564dca8198733017",
-        "sha256": "2a9fd3a9a95b3ba09b00b4001ef98f014397a558c2a7cc8f63c3aaed649a3d7e"
+        "revision": "6a12f7875a8c1694805eeffbec82e3138f5820cb",
+        "sha256": "733d469bb0e3268b2868a56e02aba331bf5addb79fcc2dce6189beac45d1f979"
       },
       "state": "preparing",
       "target_digest": "5ba1b736b95c268e905a4a0c15f10c0d403cc1d190208a3b0c1bbb728b73572f"
